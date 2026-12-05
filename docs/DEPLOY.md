@@ -14,7 +14,7 @@
 
 ## 3. Cloudflare (Workers)
 1. Workers & Pages > Create > Import a repository (GitHub) > escolha `arcano`.
-2. Build command: `npx opennextjs-cloudflare build`. Deploy command: `npx wrangler deploy`.
+2. Leave the Build command empty and set the Deploy command to `npm run deploy`. The Wrangler `build.command` in `wrangler.jsonc` runs the OpenNext build before deploy; keeping the Workers Builds Build command empty avoids a duplicate build.
 3. Em **Variables** (build e runtime) adicione `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SITE_URL`, `ADMIN_REQUIRE_MFA`.
 4. Em **Secrets** adicione `SUPABASE_SERVICE_ROLE_KEY` e, se for usar e-mail, `RESEND_API_KEY` e `EMAIL_FROM`.
 5. Domínio: Workers > Settings > Domains & Routes > adicione `arcano.com.br` e `admin.` se quiser subdomínio.
