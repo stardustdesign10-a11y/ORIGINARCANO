@@ -13,10 +13,6 @@ const security = [
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
-  async rewrites() {
-    // A página de pré-lançamento é um arquivo estático em /public.
-    return { beforeFiles: [{ source: "/", destination: "/prelaunch.html" }] };
-  },
   async headers() {
     return [
       { source: "/:path*", headers: security },
