@@ -1,4 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
+import { getRuntimeBinding } from "@/lib/supabase/runtime-env";
 
 function safeErrorMessage(error: unknown, url: string, key: string) {
   let message = error instanceof Error ? error.message : String(error);
@@ -20,8 +21,8 @@ function safeErrorMessage(error: unknown, url: string, key: string) {
  * e só depois de verificar a permissão de quem está chamando.
  */
 export function adminClient() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const url = getRuntimeBinding("NEXT_PUBLIC_SUPABASE_URL", process.env.NEXT_PUBLIC_SUPABASE_URL);
+  const key = getRuntimeBinding("SUPABASE_SERVICE_ROLE_KEY", process.env.SUPABASE_SERVICE_ROLE_KEY);
   try {
     if (!url || !key) throw new Error("Variáveis do Supabase ausentes (URL ou SERVICE_ROLE_KEY).");
     return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
