@@ -1,9 +1,23 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, IBM_Plex_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const serif = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "700"], style: ["normal", "italic"], variable: "--serif" });
-const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--mono" });
+const serif = localFont({
+  src: [
+    { path: "./fonts/cormorant-garamond-latin.woff2", weight: "500 700" },
+    { path: "./fonts/cormorant-garamond-italic-latin.woff2", weight: "500 700", style: "italic" },
+  ],
+  display: "swap",
+  variable: "--serif",
+});
+const mono = localFont({
+  src: [
+    { path: "./fonts/ibm-plex-mono-400-latin.woff2", weight: "400" },
+    { path: "./fonts/ibm-plex-mono-500-latin.woff2", weight: "500" },
+  ],
+  display: "swap",
+  variable: "--mono",
+});
 
 export const metadata: Metadata = {
   title: { default: "ARCANO", template: "%s · ARCANO" },
