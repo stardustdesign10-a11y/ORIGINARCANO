@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { getRuntimeBinding } from "@/lib/supabase/runtime-env";
 
 export type Role = "owner" | "operations" | "finance" | "marketing";
 
@@ -22,7 +23,7 @@ export async function requireStaff(allowed?: Role[]) {
   const roles = (rows ?? []).map((r) => r.role as Role);
   if (roles.length === 0) redirect("/admin/login?erro=sem-acesso");
 
-  if (process.env.ADMIN_REQUIRE_MFA === "true") {
+  if (getRuntimeBinding("ADMIN_REQUIRE_MFA", process.env.ADMIN_REQUIRE_MFA) === "true") {
     const { data: aal } = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
     if (aal?.currentLevel !== "aal2") redirect("/admin/mfa");
   }
