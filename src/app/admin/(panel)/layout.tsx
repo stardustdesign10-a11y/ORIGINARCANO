@@ -10,7 +10,7 @@ const NAV: { href: string; label: string; roles: Role[]; phase?: 2 | 3 }[] = [
   { href: "/admin/categorias", label: "Categorias", roles: ["operations"] },
   { href: "/admin/colecoes", label: "Coleções", roles: ["marketing", "operations"] },
   { href: "/admin/estoque", label: "Estoque", roles: ["operations"] },
-  { href: "/admin/pedidos", label: "Pedidos", roles: ["operations"], phase: 2 },
+  { href: "/admin/pedidos", label: "Pedidos", roles: ["operations"] },
   { href: "/admin/clientes", label: "Clientes", roles: ["operations"], phase: 2 },
   { href: "/admin/pagamentos", label: "Pagamentos", roles: ["finance"], phase: 3 },
   { href: "/admin/entregas", label: "Entregas", roles: ["operations"], phase: 3 },

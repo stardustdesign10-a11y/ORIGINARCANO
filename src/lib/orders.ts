@@ -8,3 +8,11 @@ export const ORDER_STATUS: Record<string, string> = {
   cancelled: "Cancelado",
   refunded: "Reembolsado",
 };
+
+/** Mudanças de status permitidas à equipe (pagamento e cancelamento têm fluxo próprio). */
+export const NEXT_STATUS: Record<string, string[]> = {
+  paid: ["preparing"],
+  preparing: ["shipped"],
+  shipped: ["in_transit", "delivered"],
+  in_transit: ["delivered"],
+};
