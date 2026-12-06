@@ -299,7 +299,7 @@ body.night h2.coming,body.night.irid h2.coming{background-image:linear-gradient(
 
 <section id="contato" class="ct"><div><span class="mono" style="color:var(--red)">§ IV</span><h2>Seja avisado do lançamento.</h2>
 <p style="color:var(--mute);max-width:36ch;margin:0">Deixe seu e-mail e seja um dos primeiros a saber quando a ARCANO chegar.</p>
-<div class="mail"><input id="em" type="email" placeholder="seu@email.com" aria-label="Seu e-mail"><button class="btn r" id="go">Acompanhar o lançamento</button></div><label class="mono lg"><input type="checkbox" id="ck"> Aceito receber avisos do lançamento da ARCANO. Leia a <a href="/privacidade" target="_blank" rel="noopener" style="text-decoration:underline">Política de Privacidade</a>.</label><span class="mono" id="msg" style="color:var(--mute)" aria-live="polite"></span></div>
+<div class="mail"><input id="em" type="email" placeholder="seu@email.com" aria-label="Seu e-mail" autocomplete="email"><button class="btn r" id="go">Acompanhar o lançamento</button></div><label class="mono lg"><input type="checkbox" id="ck"> Aceito receber avisos do lançamento da ARCANO. Leia a <a href="/privacidade" target="_blank" rel="noopener" style="text-decoration:underline">Política de Privacidade</a>.</label><label aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">Deixe este campo vazio<input id="website" type="text" tabindex="-1" autocomplete="off"></label><span class="mono" id="msg" style="color:var(--mute)" aria-live="polite"></span></div>
 <ul class="mono"><li><a data-link="email" href="mailto:contato@arcano.com.br"><span data-t>contato@arcano.com.br</span> <span>↗</span></a></li><li><a data-link="instagram" href="#contato">Instagram <span>↗</span></a></li><li><a data-link="whatsapp" href="#contato">WhatsApp <span>↗</span></a></li></ul></section>
 </main>
 <footer class="mono"><span>ARCANO © 2026 · Todos os direitos reservados</span><span><a href="/privacidade">Privacidade</a> · <a href="/termos">Termos</a> · <a href="/trocas">Trocas e devoluções</a></span></footer>
@@ -482,16 +482,17 @@ draw(0);
 /* revelar */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}})},{threshold:.35});
 document.querySelectorAll(".rv").forEach(function(e,i){e.style.transitionDelay=(i*.15)+"s";io.observe(e)});
-document.getElementById("go").onclick=function(){var v=document.getElementById("em").value,m=document.getElementById("msg"),ck=document.getElementById("ck").checked;
+document.getElementById("go").onclick=function(){var v=document.getElementById("em").value,m=document.getElementById("msg"),ck=document.getElementById("ck").checked,website=document.getElementById("website").value;
 if(!/\S+@\S+\.\S+/.test(v)){m.textContent="Digite um e-mail válido.";return}
 if(!ck){m.textContent="Aceite o recebimento de avisos para continuar.";return}
 var cfg=window.ARCANO_CONFIG;
-if(cfg&&cfg.subscribeUrl){fetch(cfg.subscribeUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:v,consent:true})}).then(function(r){m.textContent=r.ok?"Pronto. Você será avisado do lançamento.":"Não foi possível cadastrar agora. Tente de novo."}).catch(function(){m.textContent="Não foi possível cadastrar agora. Tente de novo."})}
+if(cfg&&cfg.subscribeUrl){var b=this;b.disabled=true;m.textContent="Enviando…";fetch(cfg.subscribeUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:v,consent:ck,website:website})}).then(function(r){m.textContent=r.ok?"Pronto. Você será avisado do lançamento.":"Não foi possível cadastrar agora. Tente de novo."}).catch(function(){m.textContent="Não foi possível cadastrar agora. Tente de novo."}).finally(function(){b.disabled=false})}
 else m.textContent="Demonstração: o cadastro será ativado quando o banco de dados estiver conectado."};
 </script><script>
 /* Conteúdo editável pelo painel (/admin/conteudo) */
 fetch("/api/content").then(function(r){return r.ok?r.json():null}).then(function(c){
  if(!c)return;
+ if(c.banner_text){var b=document.createElement("aside");b.className="mono";b.setAttribute("role","status");b.textContent=c.banner_text;b.style.cssText="padding:12px 5vw;text-align:center;background:#1b0a33;color:#fff";var main=document.querySelector("main");if(main&&main.parentNode)main.parentNode.insertBefore(b,main)}
  if(c.tagline){var t=document.querySelector("[data-c=tagline]");if(t)t.textContent=c.tagline}
  if(c.email){var a=document.querySelector("[data-link=email]");if(a){a.href="mailto:"+c.email;var s=a.querySelector("[data-t]");if(s)s.textContent=c.email}}
  ["instagram","whatsapp"].forEach(function(k){if(c[k]){var l=document.querySelector("[data-link="+k+"]");if(l){l.href=c[k];l.target="_blank";l.rel="noopener"}}});

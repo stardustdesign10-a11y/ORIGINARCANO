@@ -4,6 +4,7 @@ export type ContentField = { key: string; label: string; hint: string; max: numb
 
 /** Campos de conteúdo que o marketing edita no painel, sem mexer no código. */
 export const CONTENT_FIELDS: ContentField[] = [
+  { key: "banner_text", label: "Banner de aviso", hint: "Texto opcional exibido no topo da página inicial.", max: 180, kind: "text" },
   { key: "tagline", label: "Frase institucional", hint: "Aparece abaixo de IS COMING na abertura.", max: 120, kind: "text" },
   { key: "email", label: "E-mail de atendimento", hint: "Mostrado na seção de contato.", max: 120, kind: "email" },
   { key: "instagram", label: "Link do Instagram", hint: "Ex.: https://instagram.com/arcano", max: 200, kind: "url" },

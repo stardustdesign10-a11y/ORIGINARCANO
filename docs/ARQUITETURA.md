@@ -11,8 +11,8 @@ Um único projeto Next.js com três áreas separadas por rota e por permissão.
 ## Pastas
 
 ```
-public/prelaunch.html        página de pré-lançamento (design aprovado), servida em "/" por rewrite
-src/app/api/subscribe        cadastro de e-mail (validação, limite, consentimento)
+public/prelaunch.html        página de pré-lançamento (design aprovado), acessada em "/" pela rota Next
+src/app/api/subscribe        cadastro de e-mail (consentimento, honeypot, limite complementar)
 src/app/api/content          textos e links editáveis (leitura pública, cache de 60 s)
 src/app/api/webhooks/payments  esqueleto do webhook de pagamentos (Fase 2/3)
 src/app/admin/(auth)         login e verificação em duas etapas
@@ -43,6 +43,6 @@ supabase/migrations          esquema do banco, regras de estoque, RLS e dados in
 
 ## Fases
 
-- **Fase 1 (esta entrega):** pré-lançamento, cadastro de e-mail, painel inicial (login, MFA, dashboard, lista de espera, conteúdo, usuários), banco completo, páginas legais (rascunho).
+- **Fase 1:** pré-lançamento, cadastro de e-mail, painel inicial (login, MFA, dashboard, lista de espera, conteúdo/banner, usuários), banco e páginas legais do pré-lançamento. Supabase, WAF, domínio e dados legais ainda exigem configuração/publicação.
 - **Fase 2:** produtos, coleções, estoque, carrinho, checkout, contas de compradores, pagamentos em teste.
 - **Fase 3:** catálogo real, pagamentos e entregas ativos, e-mails transacionais, relatórios, nota fiscal.

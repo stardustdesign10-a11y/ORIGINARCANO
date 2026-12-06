@@ -4,6 +4,7 @@ Execute no **SQL Editor** do Supabase, nesta ordem:
 
 1. `migrations/0001_schema.sql`: tabelas, regras de estoque e permissões (RLS).
 2. `migrations/0002_seed.sql`: categorias e conteúdo inicial.
+3. `migrations/0005_phase1_content.sql`: chave do banner opcional da página inicial.
 
 ## Criar o primeiro administrador
 

@@ -3,7 +3,7 @@ export default function LegalPage({ title, sections }: { title: string; sections
     <article className="legal">
       <p className="mono"><a href="/">← ARCANO</a></p>
       <h1>{title}</h1>
-      <p className="draft mono">Rascunho. Revise com um advogado e preencha os campos entre [colchetes] antes de publicar.</p>
+      <p className="draft mono">Informações para o pré-lançamento. Confirme a identificação da pessoa responsável e revise o texto com assessoria jurídica antes de divulgar.</p>
       {sections.map((s) => (
         <section key={s.h}>
           <h2>{s.h}</h2>
