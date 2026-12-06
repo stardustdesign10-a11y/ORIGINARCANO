@@ -25,3 +25,9 @@
 - Cadastrar um e-mail e ver o registro em `/admin/leads`.
 - Editar a frase em `/admin/conteudo` e ver a mudança na página.
 - Entrar no painel com e sem verificação em duas etapas.
+
+## 5. Checkout (Fase 2, parte C)
+1. Rode `supabase/migrations/0005_checkout.sql` no SQL Editor (depois de 0001 a 0004).
+2. A finalização de compra fica **fechada** até você definir `STORE_OPEN=true` (Cloudflare > Variables, runtime).
+3. Para testar sem cobrar, defina também `PAYMENTS_SIMULATED=true`. **Nunca deixe essa variável ligada na loja aberta ao público:** ela permite aprovar o pedido sem pagar.
+4. Frete provisório (valor fixo): ajuste em `/admin/configuracoes`.

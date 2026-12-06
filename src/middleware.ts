@@ -16,11 +16,11 @@ export async function middleware(req: NextRequest) {
   const p = req.nextUrl.pathname;
 
   if (p.startsWith("/admin") && p !== "/admin/login" && !user) return redirectTo(req, "/admin/login", response);
-  if ((p.startsWith("/conta") || p === "/checkout") && !user) return redirectTo(req, "/entrar", response);
+  if ((p.startsWith("/conta") || p.startsWith("/checkout")) && !user) return redirectTo(req, "/entrar", response);
   return response;
 }
 
 // A página inicial (/) é estática e fica de fora. As páginas da loja passam aqui só para renovar a sessão de quem está logado.
 export const config = {
-  matcher: ["/admin/:path*", "/conta/:path*", "/checkout", "/entrar", "/cadastro", "/carrinho", "/loja", "/colecoes/:path*", "/produto/:path*"],
+  matcher: ["/admin/:path*", "/conta/:path*", "/checkout/:path*", "/entrar", "/cadastro", "/carrinho", "/loja", "/colecoes/:path*", "/produto/:path*"],
 };

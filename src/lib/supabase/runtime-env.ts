@@ -3,7 +3,9 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 type RuntimeBinding =
   | "NEXT_PUBLIC_SUPABASE_URL"
   | "SUPABASE_SERVICE_ROLE_KEY"
-  | "ADMIN_REQUIRE_MFA";
+  | "ADMIN_REQUIRE_MFA"
+  | "STORE_OPEN"
+  | "PAYMENTS_SIMULATED";
 
 type RuntimeBindings = Partial<Record<RuntimeBinding, string>>;
 
