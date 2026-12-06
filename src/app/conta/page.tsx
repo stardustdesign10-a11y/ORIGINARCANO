@@ -81,9 +81,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ o
 
         <section className="acct">
           <h2>Mais</h2>
+          <p><a href="/conta/pedidos">Meus pedidos</a></p>
           <p><a href="/conta/favoritos">Meus favoritos</a></p>
           <p><a href="/conta/senha">Trocar senha</a></p>
-          <p><small>Seus pedidos aparecerão aqui quando a loja abrir.</small></p>
           <form action={signOutCustomer}><button className="btn o" type="submit">Sair da conta</button></form>
         </section>
       </main>

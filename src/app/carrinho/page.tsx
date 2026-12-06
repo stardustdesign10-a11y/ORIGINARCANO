@@ -8,7 +8,8 @@ import { removeItem, setQty } from "./actions";
 
 export const metadata: Metadata = { title: "Carrinho", robots: { index: false } };
 
-export default async function Page() {
+export default async function Page({ searchParams }: { searchParams: Promise<{ erro?: string }> }) {
+  const sp = await searchParams;
   const lines = await readCart();
   let rows: any[] = [];
   if (lines.length) {
@@ -39,6 +40,7 @@ export default async function Page() {
       <main className="shop">
         <p className="mono">ARCANO</p>
         <h1>Carrinho</h1>
+        {sp.erro === "revisar" && <p className="msg">Algum item mudou de preço ou de estoque. Revise o carrinho e tente finalizar de novo.</p>}
 
         {items.length === 0 ? (
           <p>
@@ -88,7 +90,8 @@ export default async function Page() {
               ))}
             </div>
             <p className="total mono">Subtotal: {formatBRL(total)}</p>
-            <p><small>Frete e cupom serão calculados na finalização da compra. A finalização será liberada no lançamento.</small></p>
+            <p><small>Frete e cupom são calculados na finalização da compra.</small></p>
+            <p><a className="btn" href="/checkout">Finalizar compra</a></p>
           </>
         )}
       </main>
