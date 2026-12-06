@@ -1,4 +1,4 @@
-import { createServerClient, type CookieOptions } from "@supabase/ssr";
+import { createServerClient, type SetAllCookies } from "@supabase/ssr";
 import { cookies } from "next/headers";
 
 /** Cliente Supabase com a sessão do usuário (respeita as permissões RLS). */
@@ -12,9 +12,9 @@ export async function createClient() {
         getAll() {
           return store.getAll();
         },
-        setAll(list: { name: string; value: string; options: CookieOptions }[]) {
+        setAll(list: Parameters<SetAllCookies>[0]) {
           try {
-            list.forEach(({ name, value, options }) => store.set(name, value, options as any));
+            list.forEach(({ name, value, options }) => store.set(name, value, options));
           } catch {
             // Chamado em Server Component: o middleware renova a sessão.
           }
