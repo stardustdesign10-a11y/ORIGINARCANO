@@ -5,7 +5,9 @@ import Flash from "@/components/Flash";
 import { available, getProduct, sortImages } from "@/lib/catalog";
 import { MAX_QTY } from "@/lib/cart";
 import { formatBRL } from "@/lib/format";
+import { createClient } from "@/lib/supabase/server";
 import { addToCart } from "../../carrinho/actions";
+import { toggleFavorite } from "../../conta/actions";
 
 const ERROS: Record<string, string> = {
   variante: "Escolha um tamanho e cor disponíveis.",
@@ -44,6 +46,16 @@ export default async function Page({
   const anyAvailable = variants.some((v) => available(v) > 0);
   const guide = p.size_guide?.text as string | undefined;
   const category = Array.isArray(p.category) ? p.category[0] : p.category;
+
+  const sb = await createClient();
+  const {
+    data: { user },
+  } = await sb.auth.getUser();
+  let fav = false;
+  if (user) {
+    const { data } = await sb.from("favorites").select("product_id").eq("user_id", user.id).eq("product_id", p.id).maybeSingle();
+    fav = !!data;
+  }
 
   return (
     <>
@@ -97,6 +109,16 @@ export default async function Page({
             </form>
           ) : (
             <p className="msg">Esgotado no momento.</p>
+          )}
+
+          {user ? (
+            <form action={toggleFavorite} style={{ marginTop: 12 }}>
+              <input type="hidden" name="slug" value={p.slug} />
+              <input type="hidden" name="product" value={p.id} />
+              <button className="btn o" type="submit">{fav ? "♥ Nos favoritos (remover)" : "♡ Favoritar"}</button>
+            </form>
+          ) : (
+            <p style={{ marginTop: 12 }}><a href={`/entrar?next=/produto/${p.slug}`}>♡ Entrar para favoritar</a></p>
           )}
 
           {p.composition && (

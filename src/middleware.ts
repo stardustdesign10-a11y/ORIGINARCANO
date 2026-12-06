@@ -20,5 +20,7 @@ export async function middleware(req: NextRequest) {
   return response;
 }
 
-// A página inicial (/) é estática e fica de fora do middleware.
-export const config = { matcher: ["/admin/:path*", "/conta/:path*", "/checkout"] };
+// A página inicial (/) é estática e fica de fora. As páginas da loja passam aqui só para renovar a sessão de quem está logado.
+export const config = {
+  matcher: ["/admin/:path*", "/conta/:path*", "/checkout", "/entrar", "/cadastro", "/carrinho", "/loja", "/colecoes/:path*", "/produto/:path*"],
+};

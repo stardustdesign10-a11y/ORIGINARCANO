@@ -77,3 +77,9 @@ th{color:var(--mute);font-weight:500;text-transform:uppercase;letter-spacing:.08
 .cart .line p{margin:2px 0}
 .total{font-size:15px;margin:20px 0 6px}
 @media(max-width:760px){.prod{grid-template-columns:1fr}.prod .info{position:static}}
+/* contas de comprador */
+.narrow{max-width:560px}
+.acct{border-top:1px solid var(--line);margin-top:32px;padding-top:8px}
+.acct h2{font-size:28px;margin-top:16px}
+.addr{border:1px solid var(--line);padding:14px 16px;margin:0 0 12px}
+.addr p{margin:0 0 10px}

@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { MAX_LINES, MAX_QTY, readCart, writeCart } from "@/lib/cart";
+import { persistCart } from "@/lib/cart-sync";
 
 const uuid = z.string().uuid();
 const qtySchema = z.coerce.number().int().min(0).max(MAX_QTY);
@@ -42,6 +43,7 @@ export async function addToCart(fd: FormData) {
   if (lines.length > MAX_LINES) redirect(`${back}?erro=limite`);
 
   await writeCart(lines);
+  await persistCart(lines);
   redirect("/carrinho");
 }
 
@@ -59,7 +61,9 @@ export async function setQty(fd: FormData) {
     const v = await loadVariant(id.data);
     q = v ? Math.min(q, v.avail) : 0;
   }
-  await writeCart(q < 1 ? cart.filter((l) => l.v !== id.data) : cart.map((l) => (l.v === id.data ? { ...l, q } : l)));
+  const next = q < 1 ? cart.filter((l) => l.v !== id.data) : cart.map((l) => (l.v === id.data ? { ...l, q } : l));
+  await writeCart(next);
+  await persistCart(next);
   redirect("/carrinho");
 }
 
@@ -67,6 +71,8 @@ export async function removeItem(fd: FormData) {
   const id = uuid.safeParse(fd.get("variant"));
   if (!id.success) redirect("/carrinho");
   const cart = await readCart();
-  await writeCart(cart.filter((l) => l.v !== id.data));
+  const next = cart.filter((l) => l.v !== id.data);
+  await writeCart(next);
+  await persistCart(next);
   redirect("/carrinho");
 }
